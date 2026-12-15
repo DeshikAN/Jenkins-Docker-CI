@@ -1,0 +1,29 @@
+docker run -d -p 5000:5000 --restart=always --name local-registry registry:2
+
+# Verify
+docker ps
+
+# Find paths
+where python
+where docker
+
+# PHASE 2:
+# Create app.py, Dockerfile and Jenkinsfile in GitHub
+
+# PHASE 3:
+# Configure Jenkins Pipeline and click Build Now
+
+# PHASE 4: Verify registry
+docker images
+
+# Check tags in browser:
+# http://localhost:5000/v2/abh-app/tags/list
+
+# Remove local image
+docker rmi localhost:5000/abh-app:1
+
+# Pull image
+docker pull localhost:5000/abh-app:1
+
+# Run container
+docker run --rm localhost:5000/abh-app:1
